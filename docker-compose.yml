@@ -2,10 +2,7 @@ name: saham-recommender
 
 services:
   saham-recommender:
-    # Bangun image dari kode di folder ini.
-    # (Kalau sudah punya image di registry, ganti dengan: image: namauser/saham-recommender:latest)
-    build: .
-    image: saham-recommender:latest
+    image: ghcr.io/mentionabbe-wq/saham-recommender:latest
     container_name: saham-recommender
     restart: unless-stopped
     ports:
@@ -15,30 +12,36 @@ services:
       - PORT=3000
       - DATA_DIR=/app/data
     volumes:
-      - saham_data:/app/data # simpan pengaturan & hasil scan (persisten)
-
-    # ---- Metadata untuk CasaOS App Store ----
+      - /DATA/AppData/saham-recommender/data:/app/data # pengaturan & hasil scan (persisten)
     x-casaos:
-      architectures:
-        - amd64
-        - arm64
-      main: saham-recommender
-      author: self-hosted
-      developer: self-hosted
-      icon: https://cdn.jsdelivr.net/gh/selfhst/icons/png/trading-view.png
-      tagline:
-        en_us: Rekomendasi saham IDX harian ke Telegram
-      description:
-        en_us: >-
-          Aplikasi rekomendasi saham IDX berbasis analisis teknikal (MA, RSI,
-          volume). Atur bot Telegram, watchlist, dan jadwal lewat tampilan web.
-          Kirim otomatis tiap pagi.
-      title:
-        en_us: Saham Recommender
-      category: Finance
-      port_map: "3300"
-      scheme: http
-      webui_port: 3300
+      volumes:
+        - container: /app/data
+          description:
+            en_us: Pengaturan & hasil scan (persisten)
+      ports:
+        - container: "3000"
+          description:
+            en_us: WebUI HTTP
 
-volumes:
-  saham_data:
+x-casaos:
+  architectures:
+    - amd64
+    - arm64
+  main: saham-recommender
+  author: mentionabbe-wq
+  developer: mentionabbe-wq
+  category: Finance
+  title:
+    en_us: Saham Recommender
+  tagline:
+    en_us: Rekomendasi saham IDX harian ke Telegram
+  description:
+    en_us: >-
+      Aplikasi rekomendasi saham IDX berbasis analisis teknikal (MA, RSI,
+      volume). Atur bot Telegram, watchlist, dan jadwal lewat tampilan web.
+      Kirim rekomendasi otomatis tiap pagi.
+  icon: https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/telegram.png
+  index: /
+  port_map: "3300"
+  scheme: http
+  webui_port: 3300

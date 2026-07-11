@@ -20,25 +20,35 @@ Aplikasi **self-hosted** yang memindai saham IDX tiap pagi dengan **analisis tek
 
 ## 🚀 Install di CasaOS
 
-Buka **Terminal** CasaOS (atau SSH ke servernya), lalu:
+Ada 2 cara. **Cara A** paling mudah (tanpa terminal).
+
+### Cara A — Import lewat CasaOS UI (pakai image dari GHCR)
+
+Image otomatis dibangun GitHub Actions dan dipublikasikan ke GHCR.
+
+**Sekali saja:** pastikan package-nya publik agar CasaOS bisa menariknya —
+buka <https://github.com/users/mentionabbe-wq/packages/container/saham-recommender/settings>
+→ **Danger Zone → Change visibility → Public**.
+
+Lalu di CasaOS:
+1. **App Store → tombol ⊕ (Custom Install)**.
+2. Klik **Import** (ikon dokumen) → tempel isi [`docker-compose.yml`](docker-compose.yml).
+3. **Install**. Ikon aplikasi akan muncul di dashboard CasaOS.
+
+Buka **`http://IP-CASAOS:3300`**.
+
+### Cara B — Terminal (build langsung, tanpa registry)
+
+Kalau tidak mau urus GHCR, build langsung di server:
 
 ```bash
-# 1. Ambil kode (atau upload folder ini ke server)
-git clone <URL-REPO-ANDA> saham-recommender
+git clone https://github.com/mentionabbe-wq/saham-recommender.git
 cd saham-recommender
-
-# 2. Build & jalankan
-docker compose up -d --build
+docker compose -f docker-compose.build.yml up -d --build
 ```
 
-Selesai. Buka **`http://IP-CASAOS:3300`** di browser.
-
-> Aplikasi juga akan muncul sebagai container di dashboard CasaOS (bisa Start/Stop dari sana). Metadata App Store sudah disertakan di `docker-compose.yml`.
-
-### Alternatif: import lewat CasaOS UI
-Jika ingin muncul sebagai ikon aplikasi di CasaOS:
-1. Push image ke Docker Hub/GHCR, lalu ganti baris `build: .` menjadi `image: <user>/saham-recommender:latest` di `docker-compose.yml`.
-2. Di CasaOS: **App Store → tombol ⊕ (Custom Install) → Import** → tempel isi `docker-compose.yml`.
+Selesai. Buka **`http://IP-CASAOS:3300`**. Container tetap muncul & bisa
+di-Start/Stop dari dashboard CasaOS.
 
 ---
 

@@ -1,0 +1,18 @@
+# Untuk install lewat TERMINAL tanpa registry (build langsung di server CasaOS).
+# Jalankan: docker compose -f docker-compose.build.yml up -d --build
+name: saham-recommender
+
+services:
+  saham-recommender:
+    build: .
+    image: saham-recommender:local
+    container_name: saham-recommender
+    restart: unless-stopped
+    ports:
+      - "3300:3000"
+    environment:
+      - TZ=Asia/Jakarta
+      - PORT=3000
+      - DATA_DIR=/app/data
+    volumes:
+      - /DATA/AppData/saham-recommender/data:/app/data
