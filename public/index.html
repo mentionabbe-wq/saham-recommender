@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Saham Recommender</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>"
+    />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="logo">📈</span>
+          <div>
+            <h1>Saham Recommender</h1>
+            <p class="subtitle">Rekomendasi saham IDX otomatis ke Telegram</p>
+          </div>
+        </div>
+        <div class="status-pills" id="statusPills"></div>
+      </header>
+
+      <nav class="tabs">
+        <button class="tab active" data-tab="dashboard">📊 Dashboard</button>
+        <button class="tab" data-tab="settings">⚙️ Pengaturan</button>
+      </nav>
+
+      <!-- DASHBOARD -->
+      <section class="panel active" id="tab-dashboard">
+        <div class="actions">
+          <button class="btn btn-ghost" id="btnScan">🔍 Scan Sekarang</button>
+          <button class="btn btn-primary" id="btnScanSend">
+            🚀 Scan &amp; Kirim
+          </button>
+          <span class="hint" id="scanHint"></span>
+        </div>
+
+        <div class="meta-row" id="metaRow"></div>
+
+        <div id="recoGrid" class="reco-grid"></div>
+        <div id="emptyState" class="empty hidden">
+          <span>🌙</span>
+          <p>Belum ada hasil scan. Klik <b>Scan Sekarang</b> untuk mulai.</p>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="panel" id="tab-settings">
+        <form id="settingsForm">
+          <div class="card">
+            <h2>🤖 Telegram</h2>
+            <p class="card-desc">
+              Buat bot lewat
+              <a href="https://t.me/BotFather" target="_blank">@BotFather</a>,
+              lalu tempel token & Chat ID di sini.
+            </p>
+            <label>Bot Token</label>
+            <input
+              type="text"
+              name="botToken"
+              placeholder="123456:ABC-DEF..."
+              autocomplete="off"
+            />
+            <label>Chat ID <small>(boleh beberapa, pisah koma)</small></label>
+            <input
+              type="text"
+              name="chatId"
+              placeholder="123456789"
+              autocomplete="off"
+            />
+            <button type="button" class="btn btn-ghost small" id="btnTest">
+              📩 Kirim Pesan Tes
+            </button>
+          </div>
+
+          <div class="card">
+            <h2>🗓️ Jadwal Kirim</h2>
+            <div class="switch-row">
+              <label class="switch">
+                <input type="checkbox" name="scheduleEnabled" />
+                <span class="slider"></span>
+              </label>
+              <span>Aktifkan pengiriman otomatis</span>
+            </div>
+            <div class="grid-2">
+              <div>
+                <label>Jam Kirim</label>
+                <input type="time" name="scheduleTime" value="08:00" />
+              </div>
+              <div>
+                <label>Zona Waktu</label>
+                <select name="timezone">
+                  <option value="Asia/Jakarta">WIB (Asia/Jakarta)</option>
+                  <option value="Asia/Makassar">WITA (Asia/Makassar)</option>
+                  <option value="Asia/Jayapura">WIT (Asia/Jayapura)</option>
+                </select>
+              </div>
+            </div>
+            <div class="switch-row">
+              <label class="switch">
+                <input type="checkbox" name="weekdaysOnly" />
+                <span class="slider"></span>
+              </label>
+              <span>Hanya hari bursa (Senin–Jumat)</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>📋 Watchlist Saham</h2>
+            <p class="card-desc">
+              Kode saham tanpa <code>.JK</code>, pisah dengan koma / spasi / baris
+              baru.
+            </p>
+            <textarea
+              name="watchlist"
+              rows="5"
+              placeholder="BBCA, BBRI, TLKM, ..."
+            ></textarea>
+            <span class="hint" id="watchCount"></span>
+          </div>
+
+          <div class="card">
+            <h2>🎚️ Parameter Sinyal</h2>
+            <div class="grid-3">
+              <div>
+                <label>RSI Oversold</label>
+                <input type="number" name="rsiOversold" min="10" max="50" />
+              </div>
+              <div>
+                <label>RSI Overbought</label>
+                <input type="number" name="rsiOverbought" min="50" max="90" />
+              </div>
+              <div>
+                <label>Lonjakan Volume (x)</label>
+                <input
+                  type="number"
+                  name="volumeSpike"
+                  step="0.1"
+                  min="1"
+                  max="5"
+                />
+              </div>
+              <div>
+                <label>Skor Minimum</label>
+                <input type="number" name="minScore" min="1" max="6" />
+              </div>
+              <div>
+                <label>Maks. Rekomendasi</label>
+                <input type="number" name="maxPicks" min="1" max="20" />
+              </div>
+            </div>
+          </div>
+
+          <div class="save-bar">
+            <span class="hint" id="saveHint"></span>
+            <button type="submit" class="btn btn-primary">
+              💾 Simpan Pengaturan
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <footer class="foot">
+        ⚠️ Bukan ajakan jual/beli. Hasil analisis teknikal otomatis — selalu DYOR.
+      </footer>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
